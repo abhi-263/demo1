@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-luxury-cream text-luxury-brown font-sans antialiased selection:bg-[#c5a850]/20 selection:text-[#3e2723];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-wide text-luxury-brown;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+  }
+  
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  }
+}
+
+/* Custom Scrollbars in Luxury Theme */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #fdfbf7;
+}
+::-webkit-scrollbar-thumb {
+  background: #e8ded1;
+  border-radius: 4px;
+  border: 1px solid #fdfbf7;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a850;
+}
+
+/* Hide native scrollbars on lookbook galleries */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Zoom Container for Premium Image Effect */
+.zoom-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.zoom-image {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zoom-container:hover .zoom-image {
+  transform: scale(1.06);
+}
+
+/* Slide up and fade animation for details modal */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-fade {
+  animation: slideUpFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft pulse for golden elements */
+@keyframes softGoldPulse {
+  0%, 100% {
+    border-color: rgba(197, 168, 80, 0.25);
+    box-shadow: 0 0 10px rgba(197, 168, 80, 0.05);
+  }
+  50% {
+    border-color: rgba(197, 168, 80, 0.6);
+    box-shadow: 0 0 15px rgba(197, 168, 80, 0.2);
+  }
+}
+
+.animate-gold-pulse {
+  animation: softGoldPulse 3s infinite ease-in-out;
+}
+
+/* Print Catalog CSS Styles */
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .no-print,
+  .admin-actions,
+  .filters-section,
+  .login-btn,
+  .inquiry-drawer {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 15mm !important;
+    box-shadow: none !important;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  .print-card {
+    border: 1px solid #e8ded1 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+/* --- LUXURY BRAND EXPERIENCE ANIMATIONS --- */
+
+/* 1. Grain Noise Overlay */
+.grain-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.025"/%3E%3C/svg%3E') repeat;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grainAnimation 6s steps(6) infinite;
+}
+
+@keyframes grainAnimation {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3%, -6%); }
+  20% { transform: translate(-10%, 3%); }
+  30% { transform: translate(5%, -15%); }
+  40% { transform: translate(-3%, 15%); }
+  50% { transform: translate(-10%, 6%); }
+  60% { transform: translate(10%, 0%); }
+  70% { transform: translate(0%, 9%); }
+  80% { transform: translate(2%, 20%); }
+  90% { transform: translate(-6%, 6%); }
+}
+
+/* 2. Floating Morphing Background Fabric Shapes */
+.floating-fabric-1 {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(232, 222, 209, 0.5) 0%, rgba(253, 251, 247, 0) 70%);
+  filter: blur(40px);
+  border-radius: 43% 57% 53% 47% / 41% 43% 57% 59%;
+  animation: morphShape 28s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+.floating-fabric-2 {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(197, 168, 80, 0.14) 0%, rgba(253, 251, 247, 0) 70%);
+  filter: blur(50px);
+  border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+  animation: morphShape2 35s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes morphShape {
+  0% {
+    border-radius: 43% 57% 53% 47% / 41% 43% 57% 59%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+    transform: translate(60px, 30px) rotate(60deg) scale(1.05);
+  }
+  100% {
+    border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%;
+    transform: translate(-30px, -60px) rotate(120deg) scale(0.95);
+  }
+}
+
+@keyframes morphShape2 {
+  0% {
+    border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 35% 65% 55% 45% / 45% 35% 65% 55%;
+    transform: translate(-40px, 60px) rotate(-80deg) scale(1.08);
+  }
+  100% {
+    border-radius: 65% 35% 45% 55% / 55% 55% 45% 45%;
+    transform: translate(40px, -30px) rotate(80deg) scale(0.92);
+  }
+}
+
+/* 3. Luxury Light Reflection Shimmer */
+.luxury-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 400%;
+  height: 400%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate(-30%, -30%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.luxury-shimmer:hover::after {
+  transform: translate(30%, 30%);
+  transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 4. Scroll Reveal Animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-glide-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-glide-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-glide-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-glide-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale-up {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale-up.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 5. Custom Loupe Texture Magnifier Lens */
+.magnifier-lens {
+  position: absolute;
+  border: 1.5px solid rgba(197, 168, 80, 0.85);
+  border-radius: 50%;
+  cursor: none;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  box-shadow: 0 12px 35px rgba(46, 27, 21, 0.25), inset 0 0 15px rgba(255,255,255,0.25);
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  /* Glass reflection shine on loop */
+  background-repeat: no-repeat;
+}
+
+.magnifier-lens::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);
+  pointer-events: none;
+}
+
+.magnifier-container:hover .magnifier-lens {
+  opacity: 1;
+}
+
+/* 6. Typography animations */
+.char-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: charRevealAnim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes charRevealAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 7. Underline expanding hover effect */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: #c5a850;
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* --- MOBILE-FIRST ADDITIONS --- */
+
+/* Touch Device Magnifier Bypass */
+@media (pointer: coarse) {
+  .magnifier-lens {
+    display: none !important;
+  }
+  .magnifier-container {
+    cursor: auto !important;
+  }
+}
+
+/* Mobile-First Bottom Sheet Modals */
+@keyframes slideUpBottomSheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-bottom-sheet {
+    animation: slideUpBottomSheet 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    border-radius: 24px 24px 0 0 !important;
+    max-height: 94vh !important;
+    height: 94vh !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+}
+
+/* Smooth Navigation Overlay Menu Fade */
+.mobile-nav-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.mobile-nav-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile specific margins and dynamic paddings */
+@media (max-width: 640px) {
+  .mobile-px {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+  .mobile-py {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+}
+
+
+
